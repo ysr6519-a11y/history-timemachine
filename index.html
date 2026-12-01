@@ -571,7 +571,7 @@ function finish(){
   mem.st[s.id]={stars:st,pts,max,missed};
   save();
   sendScore({id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name:mem.name,no:s.id,title:s.title,pts,max,stars:st,
-    complete:run.i>=run.steps.length,missed:missed.map(m=>m.k||m.q).join(' / '),total:totalStars()});
+    complete:run.i>=run.steps.length,missed:missed.map(m=>m.k||m.q).join(' / '),answers:missed.filter(m=>m.my).map(m=>(m.k||m.q)+' → '+m.my).join(' / '),total:totalStars()});
   const all=doneCount()===S.length;
   app.innerHTML=`<div class="top"><button class="back" id="bk">← 지도</button><span class="name">${s.em} ${esc(s.title)}</span></div>
   <div class="card res">
